@@ -111,11 +111,19 @@ def procesar_factura(request):
 
             api = FactusAPI()
 
+            payment_form_map = {
+                "contado": "1",
+                "credito": "2",
+                "1": "1",
+                "2": "2",
+            }
+            payment_form_value = payment_form_map.get(data.get("formaPago"), "1")
+
             factura_data = {
                 "numbering_range_id": data.get("rango"),
                 "reference_code": f"Fact-{uuid.uuid4()}" ,
                 "observation": "",
-                "payment_form": "1",
+                "payment_form": payment_form_value,
                 "payment_method_code": data["cliente"].get("metodoPago", "10"),        
                 "customer": {
                     "identification": data["cliente"].get("identificacion"),

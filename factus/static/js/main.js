@@ -78,6 +78,7 @@ function agregarProductoAFactura() {
     .then(data =>  {
        
         const cantidad = parseInt(cantidadInput.value);
+        const iva = document.getElementById('aplicaIVA').checked ? 0.15 : 0;
         
         if (cantidad <= 0 || cantidad > data.stock) {
             alert('Cantidad no válida o insuficiente stock');
@@ -177,8 +178,9 @@ function enviarFactura() {
     
     const factura = {
         cliente: cliente,
-        productos: productosEnFactura, 
-        rango : document.getElementById('rangoDocumento').value,
+        productos: productosEnFactura,
+        rango: document.getElementById('rangoDocumento').value,
+        formaPago: document.getElementById('formaPago').value,
         aplicaIVA: document.getElementById('aplicaIVA').checked,
         retenciones: "01",
         subtotal: parseFloat(document.getElementById('subtotal').textContent.replace('$', '')),
@@ -186,9 +188,24 @@ function enviarFactura() {
         total: parseFloat(document.getElementById('total').textContent.replace('$', ''))
     };
 
-    // console.log('Factura enviada:', factura);
+    if (productosEnFactura.length === 0) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Agrega productos',
+            text: 'Debe agregar al menos un producto antes de generar la factura.',
+        });
+        return;
+    }
 
-    
+    if (!factura.formaPago || !factura.rango) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Faltan datos',
+            text: 'Seleccione la forma de pago y rango del documento.',
+        });
+        return;
+    }
+
     fetch('/procesar_factura/', {
         method: 'POST',
         headers: {
@@ -247,6 +264,7 @@ function cleanForm(){
     document.getElementById('municipio').value = '';
     document.getElementById('direccion').value = '';
     document.getElementById('metodoPago').value = '';
+    document.getElementById('formaPago').value = '';
     document.getElementById('rangoDocumento').value = '';
     document.getElementById('aplicaIVA').checked = false;
 }
