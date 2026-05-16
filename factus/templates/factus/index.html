@@ -1,0 +1,40 @@
+{% extends 'factus/base.html' %}
+{% load static %}
+
+{% block title %} Ctalogo de productos {% endblock title %}
+    
+
+{% block body %}
+    <div class="jumbotron">
+        <h1 class="display-4">Bienvenido al Sistema Factus</h1>
+        <p class="lead">Gestione sus productos y genere facturas electrónicas de manera sencilla.</p>
+        <hr class="my-4">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Registro de Productos</h5>
+                        <p class="card-text">Administre su inventario de productos.</p>
+                        <a href="{% url 'products' %}" class="btn btn-primary">Ir a Productos</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Facturación</h5>
+                        <p class="card-text">Genere nuevas facturas para sus clientes.</p>
+                        <a href="{% url 'facturacion' %}" class="btn btn-primary">Ir a Facturación</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>  
+{% endblock body %}
+
+
+{% block script %}
+    <script src=" {% static 'js/main.js' %}"></script>
+{% endblock script %}
+    
+    
